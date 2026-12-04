@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>Velvet Bounce</title></head>
+<body style="background:#2b0a1e">
+<canvas id="game" width="480" height="280"></canvas>
+<script>
+const c = document.getElementById('game'), x = c.getContext('2d');
+let b = { x: 40, y: 40, vx: 3.4, vy: 2.6 };
+c.addEventListener('click', () => { b.x = 40; b.y = 40; });
+(function loop(){
+  b.x += b.vx; b.y += b.vy;
+  if (b.x < 14 || b.x > 466) b.vx *= -1;
+  if (b.y < 14 || b.y > 266) b.vy *= -1;
+  x.fillStyle = '#2b0a1e'; x.fillRect(0,0,480,280);
+  x.fillStyle = '#ff5d8f';
+  x.beginPath(); x.arc(b.x, b.y, 14, 0, 7); x.fill();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
